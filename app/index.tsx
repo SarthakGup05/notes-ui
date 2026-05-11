@@ -18,13 +18,14 @@ import NoteEditorScreen from './src/screens/Noteeditorscreen';
 type ScreenState = 'list' | 'editor';
 
 export default function App() {
-  const colorScheme = useColorScheme();
+  const systemColorScheme = useColorScheme();
+  const [isDarkMode, setIsDarkMode] = useState(systemColorScheme === 'dark');
   const { width } = useWindowDimensions();
   
   const [activeScreen, setActiveScreen] = useState<ScreenState>('list');
 
   // Logic setup
-  const isDark = colorScheme === 'dark';
+  const isDark = isDarkMode;
   const isTablet = width >= 768;
   const theme = isDark ? THEME.dark : THEME.light;
 
@@ -61,7 +62,14 @@ export default function App() {
       </View>
 
       <View style={styles.mainContent}>
-        {activeScreen === 'list' ? <NoteListScreen /> : <NoteEditorScreen />}
+        {activeScreen === 'list' ? (
+          <NoteListScreen 
+            isDarkMode={isDarkMode} 
+            toggleTheme={() => setIsDarkMode(!isDarkMode)} 
+          />
+        ) : (
+          <NoteEditorScreen isDarkMode={isDarkMode} />
+        )}
       </View>
     </SafeAreaView>
   );
@@ -116,6 +124,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 12,
     alignItems: 'center',
+    zIndex: 10,
+    elevation: 10,
   },
   tabletNav: {
     paddingVertical: 20,

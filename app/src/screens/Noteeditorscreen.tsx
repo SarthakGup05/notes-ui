@@ -13,13 +13,14 @@ import {
     useWindowDimensions,
     View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 
-const NoteEditorScreen = () => {
+const NoteEditorScreen = ({ isDarkMode }: any) => {
     const colorScheme = useColorScheme();
     const { width } = useWindowDimensions();
+    const insets = useSafeAreaInsets();
     
     // States
     const [title, setTitle] = useState('');
@@ -38,7 +39,7 @@ const NoteEditorScreen = () => {
     }, [title, content]);
 
     return (
-        <SafeAreaView style={[styles.root, { backgroundColor: theme.background }]}>
+        <View style={[styles.root, { backgroundColor: theme.background }]}>
             <KeyboardAvoidingView
                 style={styles.container}
                 behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -105,7 +106,13 @@ const NoteEditorScreen = () => {
                         <BlurView 
                             intensity={isDark ? 20 : 40} 
                             tint={isDark ? 'dark' : 'light'} 
-                            style={[styles.toolbar, { borderTopColor: theme.border }]}
+                            style={[
+                                styles.toolbar, 
+                                { 
+                                    borderTopColor: theme.border,
+                                    paddingBottom: Math.max(insets.bottom, 15)
+                                }
+                            ]}
                         >
                             <View style={styles.toolbarContent}>
                                 <Feather name="image" size={20} color={theme.textSecondary} />
@@ -118,7 +125,7 @@ const NoteEditorScreen = () => {
                     </View>
                 </TouchableWithoutFeedback>
             </KeyboardAvoidingView>
-        </SafeAreaView>
+        </View>
     );
 };
 
@@ -205,15 +212,19 @@ const styles = StyleSheet.create({
         fontWeight: '800',
         letterSpacing: -0.5,
         marginBottom: 12,
+        paddingVertical: 0,
+        paddingHorizontal: 0,
     },
     contentInput: {
         flex: 1,
         fontSize: 18,
         lineHeight: 28,
         fontWeight: '400',
+        paddingVertical: 0,
+        paddingHorizontal: 0,
+        paddingBottom: 40,
     },
     toolbar: {
-        paddingBottom: Platform.OS === 'ios' ? 30 : 15,
         paddingTop: 15,
         borderTopWidth: 1,
     },

@@ -1,50 +1,68 @@
-# Welcome to your Expo app 👋
+# LuxeNotes 📝✨
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A premium, experiential note-taking application built with **React Native** and **Expo**. Designed with a focus on rich aesthetics, smooth transitions, and a modern, high-end user interface.
 
-## Get started
+![LuxeNotes UI Concept](./assets/notes%20ui.jpeg)
 
-1. Install dependencies
+## ✨ Key Features
 
+### 💎 Premium Design System
+- **Glassmorphic UI**: Uses `expo-blur` and custom opacity layers for a sophisticated, layered look.
+- **Dynamic Theming**: Seamless switching between Deep Navy Dark Mode and Slate Light Mode, with persistent state across the entire app.
+- **Cinematic Transitions**: Hover effects and press animations tailored for a native feel.
+
+### 🏠 All Notes Dashboard
+- **Interactive Search**: Real-time filtering of your thoughts with a sleek search bar.
+- **Visual Categorization**: Color-coded category dots for quick identification.
+- **Smart Cards**: Note snippets with metadata like dates and author initials (JD).
+- **Responsive Layout**: Optimized for both phones and tablets with adaptive grid systems.
+
+### ✍️ Immersive Editor
+- **Distraction-Free Writing**: A clean, focused interface for capturing ideas.
+- **Floating Toolbar**: Contextual actions (Images, Lists, Styling, Sharing) housed in a beautiful blurred toolbar that docks above the keyboard.
+- **Auto-Focus Workflow**: Seamless navigation between title and body inputs.
+- **Cross-Platform Precision**: Pixel-perfect padding and margin handling for both iOS and Android, respecting hardware safe areas and home indicators.
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Expo SDK](https://expo.dev/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: `StyleSheet.compose` & `useWindowDimensions` for adaptive layouts.
+- **Icons**: [Feather Icons](https://feathericons.com/) & [Ionicons](https://ionicons.com/)
+- **Components**: [React Native Safe Area Context](https://github.com/th3rdwave/react-native-safe-area-context) for notch/dynamic island support.
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js (v18 or newer)
+- Expo Go app on your [iOS](https://apps.apple.com/app/expo-go/id982107779) or [Android](https://play.google.com/store/apps/details?id=host.exp.exponent) device.
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/SarthakGup05/notes-ui.git
+   cd notes-ui
+   ```
+
+2. **Install dependencies**
    ```bash
    npm install
    ```
 
-2. Start the app
-
+3. **Start the development server**
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+4. **Launch the App**
+   Scan the QR code in your terminal or browser using the Expo Go app to see the magic happen!
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 🔧 Recent Refactors & Fixes
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- **Theme Persistence**: Lifted the `isDarkMode` state to the root `App` component to ensure your visual preference remains constant when switching between the list and editor views.
+- **Z-Index Layering**: Resolved touch-event blocking caused by overflowing background decorative elements.
+- **Safe Area Optimization**: Implemented `useSafeAreaInsets` for dynamic toolbar padding, ensuring perfect spacing on devices with different notch/bezel sizes.
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+Built with ❤️ by [SarthakGup05](https://github.com/SarthakGup05)

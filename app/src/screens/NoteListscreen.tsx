@@ -70,9 +70,7 @@ const lightTheme = {
   gradient: ["#f1f5f9", "#f8fafc"] as const,
 };
 
-const NoteListScreen = () => {
-  const systemColorScheme = useColorScheme();
-  const [isDarkMode, setIsDarkMode] = useState(systemColorScheme === "dark");
+const NoteListScreen = ({ isDarkMode, toggleTheme }: any) => {
   const theme = isDarkMode ? darkTheme : lightTheme;
   const { width } = useWindowDimensions();
   const isTablet = width >= 768;
@@ -140,6 +138,7 @@ const NoteListScreen = () => {
 
       {/* Background Decorative Element */}
       <View
+        pointerEvents="none"
         style={[
           styles.decoCircle,
           { backgroundColor: theme.accent, opacity: isDarkMode ? 0.1 : 0.05 },
@@ -166,7 +165,7 @@ const NoteListScreen = () => {
             ]}
           >
             <Pressable
-              onPress={() => setIsDarkMode(!isDarkMode)}
+              onPress={toggleTheme}
               style={styles.toggleInner}
             >
               <Feather
